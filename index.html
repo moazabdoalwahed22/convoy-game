@@ -6499,9 +6499,9 @@ function buildConvoy(){
     var wrap=new THREE.Group(); var inner=g;
     inner.position.set(-(bb.min.x+sz.x/2),-bb.min.y,-(bb.min.z+sz.z/2));
     wrap.scale.setScalar(k); wrap.add(inner);
-    var bodyMat=freshMat(0x7a6039,0.44,0.62), darkMat=freshMat(0x1e2024,0.92,0.0),
+    var bodyMat=freshMat(0x7a6039,0.46,0.34), darkMat=freshMat(0x1e2024,0.92,0.0),
         glassMat=freshMat(0x16334a,0.12,0.65), trimMat=freshMat(0xb8b0a0,0.30,0.80);
-    bodyMat.envMapIntensity=0.85; trimMat.envMapIntensity=1.0;
+    bodyMat.envMapIntensity=0.45; trimMat.envMapIntensity=1.0;
     wrap.traverse(function(o){ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true;
       var nm=(o.name||'').toLowerCase(), m=bodyMat;
       if(/wheel|tire|tyre|rubber/.test(nm))m=darkMat;
@@ -6816,10 +6816,13 @@ function updateConvoy(dt){
   syncArmour(); aimTurret();
   cdustT-=dt;
   if(cdustT<=0){ cdustT=0.055;
-    var dm=new THREE.SpriteMaterial({map:ptTexture(),color:0xd9b071,transparent:true,opacity:0.62,depthWrite:false});
-    var ds=new THREE.Sprite(dm); ds.scale.setScalar(0.7+Math.random()*0.5);
-    ds.position.set((truckObj?truckObj.position.x:0)+(Math.random()-0.5)*1.6,0.25,-1.6);
-    scene.add(ds); PT.push({o:ds,vx:(Math.random()-0.5)*0.6,vy:0.5,vz:-3.2,l:0.55});
+    var tx0=(truckObj?truckObj.position.x:0);
+    for(var _i=0;_i<2;_i++){
+      var dm=new THREE.SpriteMaterial({map:ptTexture(),color:0xd9b071,transparent:true,opacity:0.72,depthWrite:false});
+      var ds=new THREE.Sprite(dm); ds.scale.setScalar(1.0+Math.random()*0.8);
+      ds.position.set(tx0+(_i?1:-1)*(0.7+Math.random()*0.5),0.28,-2.0-Math.random()*0.4);
+      scene.add(ds); PT.push({o:ds,vx:(Math.random()-0.5)*0.7,vy:0.55,vz:-3.4,l:0.6});
+    }
   }
   if(!bossSpawned && convoyDist>=BOSS_AT){ bossSpawned=true; spawnConvoyBoss(); }
   if(convoyBoss){ updateConvoyBoss(dt); if(G.state!=='run')return; }
