@@ -6182,7 +6182,7 @@ function ptex(key,rx,ry,srgb){
 function addGround(){
   var g=new THREE.PlaneGeometry(520,1500);
   var gm=ptex('ground_d',26,70,true), gn=ptex('ground_n',26,70,false);
-  var m=new THREE.MeshStandardMaterial({color:0xe8cf9e,map:gm||sandTexture(),normalMap:gn||null,roughness:0.96,metalness:0.0,envMapIntensity:0.4});
+  var m=new THREE.MeshStandardMaterial({color:0xf2d9a8,map:gm||sandTexture(),normalMap:gn||null,roughness:0.96,metalness:0.0,envMapIntensity:0.4});
   if(gn)m.normalScale=new THREE.Vector2(0.6,0.6);
   var mesh=new THREE.Mesh(g,m);
   mesh.rotation.x=-Math.PI/2;
@@ -6557,7 +6557,7 @@ function buildConvoy(){
       if(mm){
         if(mm.map){ mm.map.encoding=THREE.sRGBEncoding; mm.map.anisotropy=8; }
         if(/wheel|tire|tyre|rubber/.test(nm)){ mm.color=new THREE.Color(0x1e2024); mm.roughness=0.92; mm.metalness=0.0; }
-        else { mm=new THREE.MeshStandardMaterial({color:0xa2906f,metalness:0.05,roughness:0.72,envMapIntensity:0.5}); }
+        else { mm=new THREE.MeshStandardMaterial({color:0xb8a17a,metalness:0.05,roughness:0.72,envMapIntensity:0.5}); }
         mm.envMapIntensity=0.9; mm.needsUpdate=true;
       }
       if(mm)mm.side=THREE.FrontSide;
@@ -6588,6 +6588,7 @@ function buildProps(){
   var picks=[];
   for(var d=0;d<defs.length;d++){ if(MODELS[defs[d][0]])picks.push(defs[d]); }
   if(!picks.length)return;
+  var PROPTINT={box:0x9c6b3c,panel:0x8d8a83,barrel:0xa63f2b,bush:0x8a9a4a,tree:0x6d7f3c,cactus1:0x4f7f45,cactus2:0x457a44};
   var total=64;
   for(var k=0;k<total;k++){
     var r=Math.random(),acc=0,pick=picks[picks.length-1];
@@ -6602,7 +6603,7 @@ function buildProps(){
     mm2.rotation.y=Math.random()*6.28;
     mm2.traverse(function(o){ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; o.frustumCulled=false;
       var m3=o.material&&o.material.clone?o.material.clone():o.material;
-      if(m3){ if(m3.map)m3.map.encoding=THREE.sRGBEncoding; m3.envMapIntensity=0.5; m3.needsUpdate=true; }
+      if(m3){ if(m3.map)m3.map.encoding=THREE.sRGBEncoding; else if(m3.color){ var tc=PROPTINT[pick[0]]; if(tc)m3.color.setHex(tc); } m3.envMapIntensity=0.5; m3.needsUpdate=true; }
       o.material=m3; } });
     scene.add(mm2); CPROPS.push(mm2);
   }
