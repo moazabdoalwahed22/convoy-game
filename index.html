@@ -6238,16 +6238,16 @@ function roadTexture2(){
   for(var k2=0;k2<10;k2++){ x.beginPath(); var sx=Math.random()*512, sy=Math.random()*512;
     x.moveTo(sx,sy); for(var q=0;q<4;q++){ sx+=(Math.random()-0.5)*60; sy+=Math.random()*40; x.lineTo(sx,sy);} x.stroke(); }
   var tx=new THREE.CanvasTexture(c);
-  tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(1,150); tx.anisotropy=8;
+  tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(1,209); tx.anisotropy=8;
   if(THREE.sRGBEncoding!==undefined)tx.encoding=THREE.sRGBEncoding;
   return tx;
 }
 function buildRoadInstances(){
-  var g=new THREE.PlaneGeometry(13,1150);
+  var g=new THREE.PlaneGeometry(13,1600);
   var m=new THREE.MeshStandardMaterial({map:roadTexture(),roughness:0.55,metalness:0.05,envMapIntensity:0.35});
   var mesh=new THREE.Mesh(g,m);
   mesh.rotation.x=-Math.PI/2;
-  mesh.position.set(0,0.04,570);
+  mesh.position.set(0,0.04,780);
   mesh.receiveShadow=true;
   scene.add(mesh);
   world.road=mesh;
@@ -6499,8 +6499,9 @@ function buildConvoy(){
     var wrap=new THREE.Group(); var inner=g;
     inner.position.set(-(bb.min.x+sz.x/2),-bb.min.y,-(bb.min.z+sz.z/2));
     wrap.scale.setScalar(k); wrap.add(inner);
-    var bodyMat=freshMat(0xc79a5f,0.52,0.22), darkMat=freshMat(0x24262b,0.9,0.0),
-        glassMat=freshMat(0x2a3d4d,0.18,0.55), trimMat=freshMat(0x8a6a3f,0.6,0.15);
+    var bodyMat=freshMat(0x7a6039,0.44,0.62), darkMat=freshMat(0x1e2024,0.92,0.0),
+        glassMat=freshMat(0x16334a,0.12,0.65), trimMat=freshMat(0xb8b0a0,0.30,0.80);
+    bodyMat.envMapIntensity=0.85; trimMat.envMapIntensity=1.0;
     wrap.traverse(function(o){ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true;
       var nm=(o.name||'').toLowerCase(), m=bodyMat;
       if(/wheel|tire|tyre|rubber/.test(nm))m=darkMat;
@@ -6850,9 +6851,12 @@ function updateConvoy(dt){
 function hudUpdate2(){ if(el.progPct)el.progPct.textContent=Math.round(Math.min(100,convoyDist/1000*100))+'%'; }
 function convoyCamera(dt){
   var k=1-Math.exp(-dt*6);
+  var asp=camera.aspect||1.7;
+  var push=Math.max(1,Math.min(1.85,1+(0.9-asp)*1.6));
+  var camY=3.9+(push-1)*2.4, camZ=-7.8*push;
   camera.position.x+=(((truckObj?truckObj.position.x:0)*0.7)-camera.position.x)*k;
-  camera.position.y+=(3.9-camera.position.y)*k;
-  camera.position.z+=(-7.8-camera.position.z)*k;
+  camera.position.y+=(camY-camera.position.y)*k;
+  camera.position.z+=(camZ-camera.position.z)*k;
   camLook.x+=(((truckObj?truckObj.position.x:0)*0.9)-camLook.x)*k;
   camLook.y+=(1.45-camLook.y)*k;
   camLook.z+=(14.0-camLook.z)*k;
