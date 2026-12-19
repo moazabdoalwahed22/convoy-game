@@ -52,6 +52,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   box-shadow:0 7px 0 #15731f,0 16px 34px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.55),0 0 34px rgba(90,230,120,.55)}
 #menuScreen .btn#playBtn:active{box-shadow:0 3px 0 #15731f,inset 0 3px 0 rgba(255,255,255,.5)}
 #menuScreen #playerRow{margin-top:14px}
+#aboutCard a,#aboutCard bdi{white-space:nowrap}
 #menuScreen #menuArt{display:none}
 .logo{font-size:40px;font-weight:900;letter-spacing:1px;line-height:.95;background:linear-gradient(180deg,#fff,#8fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
 .sub{font-size:12px;letter-spacing:3px;color:#7fb6ff;font-weight:800;margin-top:6px}
@@ -116,7 +117,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
       <div id="playerRow"><label class="pf"><b>PLAYER NAME</b><input id="pName" maxlength="14" value="Player" autocomplete="off" spellcheck="false"></label><div class="pf"><b>BEST</b><span id="topLbl">Top level 1</span></div></div>
       <div id="menuArt"><img id="artP" alt=""><img id="artB" alt=""></div>
       <button class="btn" id="playBtn">PLAY</button>
-      <div style="margin-top:12px;font-size:12px;color:#8fb2e0;font-weight:700" id="bestTxt">Level 1</div>
+      <div style="margin-top:12px;font-size:12px;color:#cfe4ff;font-weight:800;background:rgba(6,14,30,.66);border-radius:11px;padding:4px 14px;display:inline-block" id="bestTxt">Level 1</div>
       <button class="btn" id="aboutBtn" onclick="document.getElementById('aboutScreen').classList.add('on')" style="margin-top:10px;margin-bottom:6px;font-size:13px;letter-spacing:2px;padding:9px 22px;background:rgba(20,40,74,.85);box-shadow:0 3px 0 rgba(6,14,30,.9),inset 0 2px 0 rgba(255,255,255,.25)">ABOUT / عن اللعبة</button>
     </div>
   </div>
@@ -124,18 +125,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     <div class="card" id="aboutCard" style="max-width:min(92%,430px);max-height:86vh;overflow-y:auto;text-align:left;padding:20px 18px">
       <div style="font-size:22px;font-weight:900;letter-spacing:1px;text-align:center;margin-bottom:4px">THE CONVOY</div>
       <div style="font-size:12px;letter-spacing:2px;color:#7fb6ff;font-weight:800;text-align:center;margin-bottom:16px">عن اللعبة · ABOUT</div>
-      <div style="font-size:12.5px;line-height:1.75;color:#dbe9ff">
-        <p style="margin:0 0 12px">لعبة قيادة عربية مصفّحة في صحراء، تدافع عن القافلة وتنجو لأطول مسافة. صُنعت بـ three.js في صفحة واحدة.</p>
-        <p style="margin:0 0 6px;font-weight:900;color:#fff">الأصول والتراخيص · Credits</p>
-        <p style="margin:0 0 8px">• موديلات ثلاثية الأبعاد مولّدة بـ <b>Meshy AI</b> — رخصة CC BY 4.0 (<a href="https://www.meshy.ai/legal/terms" style="color:#7fc8ff">meshy.ai/legal/terms</a>).</p>
-        <p style="margin:0 0 8px">• موديلات Kenney (Kenney.nl) — CC0.</p>
-        <p style="margin:0 0 8px">• موديلات Quaternius — CC0.</p>
-        <p style="margin:0 0 8px">• صور مفهومية من <b>Leonardo AI</b> — مرجع بصري فقط، غير منشورة داخل اللعبة.</p>
-        <p style="margin:0 0 8px">• HDRI من <b>Poly Haven</b> — CC0.</p>
-        <p style="margin:0 0 8px">• أيقونات <b>game-icons.net</b> — CC BY 3.0 (<a href="https://game-icons.net/about.html#license" style="color:#7fc8ff">game-icons.net</a>).</p>
-        <p style="margin:0 0 8px">• خطوط <b>Google Fonts</b> (Cairo, Lalezar, Changa) — SIL Open Font License 1.1.</p>
-        <p style="margin:0 0 8px">• المحرك: <b>three.js</b> — MIT.</p>
-        <p style="margin:0;color:#9fbde0;font-size:11.5px">النسخة الحالية تستخدم موديلات Kenney/Quaternius وأصولاً مفتوحة؛ موديلات Meshy المخصّصة لم تُضمَّن بعد.</p>
+      <div dir="rtl" style="font-size:12.5px;line-height:1.85;color:#dbe9ff;text-align:right">
+        <p style="margin:0 0 12px">لعبة قيادة عربية مصفّحة في الصحراء: توجّه القافلة وتدافع عنها وتنجو لأطول مسافة. صُنعت بمكتبة <bdi dir="ltr">three.js</bdi> في صفحة واحدة.</p>
+        <p style="margin:0 0 8px;font-weight:900;color:#fff">الأصول والتراخيص</p>
+        <ul style="margin:0 0 12px;padding-right:18px;list-style:disc">
+          <li style="margin-bottom:7px">موديلات ثلاثية الأبعاد مولّدة بـ <bdi dir="ltr">Meshy AI</bdi> — رخصة <bdi dir="ltr">CC BY 4.0</bdi> (<a dir="ltr" href="https://www.meshy.ai/legal/terms" style="color:#7fc8ff">meshy.ai/legal/terms</a>)</li>
+          <li style="margin-bottom:7px">موديلات <bdi dir="ltr">Kenney</bdi> (<bdi dir="ltr">kenney.nl</bdi>) — رخصة <bdi dir="ltr">CC0</bdi></li>
+          <li style="margin-bottom:7px">موديلات <bdi dir="ltr">Quaternius</bdi> — رخصة <bdi dir="ltr">CC0</bdi></li>
+          <li style="margin-bottom:7px">صور مفهومية من <bdi dir="ltr">Leonardo AI</bdi> — مرجع بصري فقط، غير منشورة داخل اللعبة</li>
+          <li style="margin-bottom:7px">خلفيات <bdi dir="ltr">HDRI</bdi> من <bdi dir="ltr">Poly Haven</bdi> — رخصة <bdi dir="ltr">CC0</bdi></li>
+          <li style="margin-bottom:7px">أيقونات <bdi dir="ltr">game-icons.net</bdi> — رخصة <bdi dir="ltr">CC BY 3.0</bdi> (<a dir="ltr" href="https://game-icons.net/about.html#license" style="color:#7fc8ff">game-icons.net</a>)</li>
+          <li style="margin-bottom:7px">خطوط <bdi dir="ltr">Google Fonts</bdi> (<bdi dir="ltr">Cairo, Lalezar, Changa</bdi>) — رخصة <bdi dir="ltr">SIL OFL 1.1</bdi></li>
+          <li style="margin-bottom:7px">المحرك <bdi dir="ltr">three.js</bdi> — رخصة <bdi dir="ltr">MIT</bdi></li>
+        </ul>
+        <p style="margin:0;color:#9fbde0;font-size:11.5px">النسخة الحالية تستخدم موديلات <bdi dir="ltr">Kenney</bdi> و<bdi dir="ltr">Quaternius</bdi> وأصولاً مفتوحة؛ موديلات <bdi dir="ltr">Meshy</bdi> المخصّصة لم تُضمَّن بعد.</p>
       </div>
       <div style="text-align:center;margin-top:18px">
         <button class="btn" onclick="document.getElementById('aboutScreen').classList.remove('on')" style="font-size:15px;letter-spacing:2px;padding:11px 34px">BACK</button>
@@ -7113,14 +7116,14 @@ function menuConvoy(dt){
   }
   var ang=menuCvT*0.22;
   var cx=(truckObj?truckObj.position.x:0)+Math.sin(ang)*4.2;
-  var cz=-8.2+Math.cos(ang)*1.4;
+  var cz=-9.7+Math.cos(ang)*1.4;
   var k=1-Math.exp(-dt*3.0);
   camera.position.x+=(cx-camera.position.x)*k;
-  camera.position.y+=(3.4-camera.position.y)*k;
+  camera.position.y+=(4.25-camera.position.y)*k;
   camera.position.z+=(cz-camera.position.z)*k;
   camLook.x+=((truckObj?truckObj.position.x:0)-camLook.x)*k;
-  camLook.y+=(1.5-camLook.y)*k;
-  camLook.z+=(12.0-camLook.z)*k;
+  camLook.y+=(3.35-camLook.y)*k;
+  camLook.z+=(15.5-camLook.z)*k;
   camera.lookAt(camLook);
   if(sky)sky.position.copy(camera.position);
   sun.position.set(-16,30,12); sun.target.position.set(0,0,4); sun.target.updateMatrixWorld();
