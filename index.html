@@ -88,7 +88,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #load{position:absolute;inset:0;background:#0d1b33;display:flex;align-items:center;justify-content:center;color:#8fd0ff;font-weight:800;letter-spacing:2px;z-index:40}
 .lrow img{display:none}
 </style>
-<script id="cmData" type="application/json">{"enemies":[{"id":"grunt","name":"Grunt","hp":2,"speed":2.2,"scale":0.72,"color":"#3fa03a","weight":7,"coins":1},{"id":"runner","name":"Runner","hp":1,"speed":3.6,"scale":0.66,"color":"#e07a1e","weight":4,"coins":1},{"id":"tank","name":"Tank","hp":6,"speed":1.5,"scale":0.92,"color":"#2c6b2a","weight":2,"coins":3}],"weapons":[{"id":"rifle","name":"Rifle","fireRate":0.18,"baseDmg":1,"dmgDiv":10,"tracer":4},{"id":"shotgun","name":"Shotgun","fireRate":0.34,"baseDmg":3,"dmgDiv":6,"tracer":9},{"id":"launcher","name":"Launcher","fireRate":0.55,"baseDmg":8,"dmgDiv":4,"tracer":14}],"army":{"start":1,"cap":60},"waves":{"spawnStart":0.95,"spawnMin":0.5,"spawnRamp":0.008,"hpRampPerSec":0.055,"extraChance":0.35},"stage":{"len":45,"bossHpBase":60,"bossHpPerUnit":3,"bossSpeed":0.9},"palette":{"road":"#565d68","sky":"#52AADB","army":"#0059FF","enemy":"#3fa03a","gateMul":"#FFC400","gateAdd":"#1F8AE8","gateSub":"#E8402F"},"stages":[{"id":1,"name":"Desert Sunrise","nameAr":"صحرا وشروق","env":"desert_day","dist":1000,"enemies":["lizard"],"boss":null,"unlock":["turret","spikes"],"teach":true},{"id":2,"name":"Dunes and Rocks","nameAr":"كثبان وصخور","env":"dunes_day","dist":1000,"enemies":["swarm"],"boss":"swarm_king","unlock":["armor"]},{"id":3,"name":"Canyon Cracks","nameAr":"وادي وشقوق","env":"canyon_day","dist":1000,"enemies":["digger","lizard"],"boss":null,"unlock":["tower"]},{"id":4,"name":"Sandstorm","nameAr":"عاصفة رملية","env":"sandstorm","dist":1000,"enemies":["swarm","digger"],"boss":"storm_king","unlock":["nitro"],"visibility":0.25},{"id":5,"name":"City Ruins","nameAr":"حطام مدينة","env":"city_ruins","dist":1000,"enemies":["spider","digger"],"boss":"spider_mother","unlock":["flame"]},{"id":6,"name":"Poison Oasis","nameAr":"واحة سامة","env":"oasis_poison","dist":1000,"enemies":["bloater","spider"],"boss":null,"unlock":["energy_shield"]},{"id":7,"name":"Red Desert","nameAr":"صحرا حمرا","env":"red_desert","dist":1000,"enemies":["armored","bloater"],"boss":"lava_giant","unlock":["rocket"]},{"id":8,"name":"Night","nameAr":"ليل","env":"night","dist":1000,"enemies":["splitter","armored"],"boss":null,"unlock":["electric_spikes"],"visibility":0.4},{"id":9,"name":"Monster Graveyard","nameAr":"مقبرة وحوش","env":"graveyard","dist":1000,"enemies":["mixed","hunter"],"boss":"bone_dragon","unlock":null},{"id":10,"name":"Hive Heart","nameAr":"قلب العش","env":"hive","dist":1000,"enemies":["mixed"],"boss":"queen","unlock":"endless"}],"economy":{"kill":{"normal":2,"strong":5,"armored":12,"bossMin":150,"bossMax":800},"per100mPerStage":10,"stageClearPerStage":50,"adDouble":true,"upgradeCostStart":50,"upgradeCostMax":1750,"upgradeCostGrowth":[1.3,1.5],"enemyHpPerStage":1.28,"truckPowerPerStage":1.22,"distanceIncomePer100m":10,"lossKeeps":0.6,"note":"stage9 short 405 coins on purpose = rewarded ad slot"},"upgrades":[{"id":"turret","name":"Machine Gun","nameAr":"الرشاش","kind":"weapon","levels":5,"cost":[50,90,160,290,520],"dps":[1,1.5,2.2,3.1,4.2]},{"id":"spikes","name":"Front Spikes","nameAr":"الشوك","kind":"armor","levels":5,"cost":[60,110,190,340,600],"meleeDmg":[3,5,8,12,18]},{"id":"armor","name":"Side Armor","nameAr":"الدروع","kind":"armor","levels":5,"cost":[70,120,210,360,640],"hp":[100,140,190,250,320]},{"id":"tower","name":"Top Tower","nameAr":"البرج","kind":"weapon","levels":4,"cost":[150,280,480,820],"extraShots":[1,2,3,4]},{"id":"nitro","name":"Nitro","nameAr":"النيترو","kind":"utility","levels":4,"cost":[130,250,430,740],"speed":[1.1,1.2,1.32,1.45]},{"id":"flame","name":"Flame Ring","nameAr":"اللهب","kind":"weapon","levels":4,"cost":[200,360,620,1050],"radius":[2.2,2.6,3.0,3.6]},{"id":"energy_shield","name":"Energy Shield","nameAr":"درع الطاقة","kind":"armor","levels":3,"cost":[400,700,1200],"absorb":[0.15,0.25,0.4]},{"id":"rocket","name":"Rocket","nameAr":"الصاروخ","kind":"weapon","levels":3,"cost":[650,1100,1750],"dmg":[40,70,120]},{"id":"electric_spikes","name":"Electric Spikes","nameAr":"شوك الكهربا","kind":"weapon","levels":3,"cost":[800,1300,1900],"chain":[2,3,4]}],"identity":{"theme":"arabian desert","music":"oriental","truckEvolves":true},"bossRules":{"zones":{"red":"damage","yellow":"debuff","blueGlow":"weakPoint_x2","greenEdge":"safeGap"},"warnTimeSec":{"stage2":1.2,"stage10":0.7},"warnChannels":["color","sound","haptic"],"dustHides":"enemies_only","hpFormula":"expectedDPS * fightDuration * 0.55"},"bosses":[{"id":"swarm_king","stage":2,"duration":[25,35],"reward":150,"attacks":[{"id":"puff","tell":"back_swells_yellow","tellSec":1.2,"pattern":"3_swarms_3_lanes","counter":["lane_dodge","spikes"]},{"id":"dash","tell":"lean_back_1s_red_line","dashSec":1.0,"after":"confused_2s","weak":"confused"},{"id":"enrage_50","at":0.5,"pattern":"double_puff","speedUp":1.15}]},{"id":"storm_king","stage":4,"duration":[40,50],"reward":250,"attacks":[{"id":"sandstorm","coverage":0.6,"sec":3,"tell":"bright_circle","tellSec":0.8,"counter":["stand_still","nitro"]},{"id":"sand_pillars","count":3,"tellSec":1.0,"type":"red_circles_sequence"},{"id":"dust_ghosts","type":"weak_adds"},{"id":"exhausted","after":"sandstorm","sec":2.5,"weak":"heart_blue_x2"},{"id":"enrage_40","at":0.4,"pattern":"half_screen_dust_always"}]},{"id":"spider_mother","stage":5,"duration":[45,60],"reward":350,"attacks":[{"id":"web","tellSec":1.0,"debuff":"slow_3s"},{"id":"drop_spiders","tell":"growing_shadow","tellSec":0.9,"debuff":"3_stuck_slows","counter":["shake_drag","spikes","flame"]},{"id":"slam","tellSec":1.2,"after":"dizzy_2s","weak":"belly_blue"},{"id":"enrage_50","at":0.5,"pattern":"3_eggs_break_in_8s"}]},{"id":"lava_giant","stage":7,"duration":[50,70],"reward":500,"attacks":[{"id":"ground_smash","tell":"arm_raise","tellSec":1.1,"pattern":"red_wave_with_green_gap"},{"id":"fireballs","count":[3,5],"lingering":"fire_4s"},{"id":"lava_armor","sec":4,"dmgReduction":0.7,"counter":["rocket"]},{"id":"turn_back","after":"ground_smash","sec":3,"weak":"blue_cracks"},{"id":"enrage_35","at":0.35,"pattern":"double_smash_two_gaps"}]},{"id":"bone_dragon","stage":9,"duration":[70,90],"reward":650,"phases":3,"attacks":[{"id":"dive","tellSec":1.0,"after":"fall_3s","weak":"chest"},{"id":"bone_breath","tell":"mouth_charge","tellSec":1.3,"pattern":"moving_beam","counter":["move_opposite","nitro"]},{"id":"summon","count":6,"type":"skeletons"},{"id":"phase_50","at":0.5,"pattern":"wing_break_falls","add":"tail_sweep"},{"id":"phase_20","at":0.2,"pattern":"full_rage","speedUp":1.15}]},{"id":"queen","stage":10,"duration":[100,130],"reward":800,"phases":3,"attacks":[{"id":"phase1","pattern":"poison_pulse","add":"armored_spawn","nodes":3},{"id":"phase2","pattern":"descend_and_chase","dashSec":1.5,"lanes":2,"add":["acid_spit","web_breath_combo"]},{"id":"phase3","pattern":"3_attack_sequence","tellSec":0.7,"lanesPoison":true,"last10pct":"cinematic_slowmo"},{"id":"soft_enrage","at":150,"mult":1.5}]}]}</script><body>
+<script id="cmData" type="application/json">{"enemies":[{"id":"grunt","name":"Grunt","hp":2,"speed":2.2,"scale":0.72,"color":"#3fa03a","weight":7,"coins":1},{"id":"runner","name":"Runner","hp":1,"speed":3.6,"scale":0.66,"color":"#e07a1e","weight":4,"coins":1},{"id":"tank","name":"Tank","hp":6,"speed":1.5,"scale":0.92,"color":"#2c6b2a","weight":2,"coins":3}],"weapons":[{"id":"rifle","name":"Rifle","fireRate":0.18,"baseDmg":1,"dmgDiv":10,"tracer":4},{"id":"shotgun","name":"Shotgun","fireRate":0.34,"baseDmg":3,"dmgDiv":6,"tracer":9},{"id":"launcher","name":"Launcher","fireRate":0.55,"baseDmg":8,"dmgDiv":4,"tracer":14}],"army":{"start":1,"cap":60},"waves":{"spawnStart":0.95,"spawnMin":0.5,"spawnRamp":0.008,"hpRampPerSec":0.055,"extraChance":0.35},"stage":{"len":45,"bossHpBase":60,"bossHpPerUnit":3,"bossSpeed":0.9},"palette":{"road":"#565d68","sky":"#52AADB","army":"#0059FF","enemy":"#3fa03a","gateMul":"#FFC400","gateAdd":"#1F8AE8","gateSub":"#E8402F"},"stages":[{"id":1,"name":"Desert Sunrise","nameAr":"صحرا وشروق","env":"desert_day","dist":1000,"enemies":["lizard"],"boss":null,"unlock":["turret","spikes"],"teach":true},{"id":2,"name":"Dunes and Rocks","nameAr":"كثبان وصخور","env":"dunes_day","dist":1000,"enemies":["swarm"],"boss":"swarm_king","unlock":["armor"]},{"id":3,"name":"Canyon Cracks","nameAr":"وادي وشقوق","env":"canyon_day","dist":1000,"enemies":["digger","lizard"],"boss":null,"unlock":["tower"]},{"id":4,"name":"Sandstorm","nameAr":"عاصفة رملية","env":"sandstorm","dist":1000,"enemies":["swarm","digger"],"boss":"storm_king","unlock":["nitro"],"visibility":0.25},{"id":5,"name":"City Ruins","nameAr":"حطام مدينة","env":"city_ruins","dist":1000,"enemies":["spider","digger"],"boss":"spider_mother","unlock":["flame"]},{"id":6,"name":"Poison Oasis","nameAr":"واحة سامة","env":"oasis_poison","dist":1000,"enemies":["bloater","spider"],"boss":null,"unlock":["energy_shield"]},{"id":7,"name":"Red Desert","nameAr":"صحرا حمرا","env":"red_desert","dist":1000,"enemies":["armored","bloater"],"boss":"lava_giant","unlock":["rocket"]},{"id":8,"name":"Night","nameAr":"ليل","env":"night","dist":1000,"enemies":["splitter","armored"],"boss":null,"unlock":["electric_spikes"],"visibility":0.4},{"id":9,"name":"Monster Graveyard","nameAr":"مقبرة وحوش","env":"graveyard","dist":1000,"enemies":["mixed","hunter"],"boss":"bone_dragon","unlock":null},{"id":10,"name":"Hive Heart","nameAr":"قلب العش","env":"hive","dist":1000,"enemies":["mixed"],"boss":"queen","unlock":"endless"}],"economy":{"kill":{"normal":2,"strong":5,"armored":12,"bossMin":150,"bossMax":800},"per100mPerStage":10,"stageClearPerStage":50,"adDouble":true,"upgradeCostStart":50,"upgradeCostMax":1750,"upgradeCostGrowth":[1.3,1.5],"enemyHpPerStage":1.28,"truckPowerPerStage":1.22,"distanceIncomePer100m":10,"lossKeeps":0.6,"note":"stage9 short 405 coins on purpose = rewarded ad slot"},"upgrades":[{"id":"turret","name":"Machine Gun","nameAr":"الرشاش","kind":"weapon","levels":5,"cost":[50,90,160,290,520],"dps":[1,1.5,2.2,3.1,4.2]},{"id":"spikes","name":"Front Spikes","nameAr":"الشوك","kind":"armor","levels":5,"cost":[60,110,190,340,600],"meleeDmg":[3,5,8,12,18]},{"id":"armor","name":"Side Armor","nameAr":"الدروع","kind":"armor","levels":5,"cost":[70,120,210,360,640],"hp":[100,140,190,250,320]},{"id":"tower","name":"Top Tower","nameAr":"البرج","kind":"weapon","levels":4,"cost":[150,280,480,820],"extraShots":[1,2,3,4]},{"id":"nitro","name":"Nitro","nameAr":"النيترو","kind":"utility","levels":4,"cost":[130,250,430,740],"speed":[1.1,1.2,1.32,1.45]},{"id":"flame","name":"Flame Ring","nameAr":"اللهب","kind":"weapon","levels":4,"cost":[200,360,620,1050],"radius":[2.2,2.6,3.0,3.6]},{"id":"energy_shield","name":"Energy Shield","nameAr":"درع الطاقة","kind":"armor","levels":3,"cost":[400,700,1200],"absorb":[0.15,0.25,0.4]},{"id":"rocket","name":"Rocket","nameAr":"الصاروخ","kind":"weapon","levels":3,"cost":[650,1100,1750],"dmg":[40,70,120]},{"id":"electric_spikes","name":"Electric Spikes","nameAr":"شوك الكهربا","kind":"weapon","levels":3,"cost":[800,1300,1900],"chain":[2,3,4]}],"identity":{"theme":"arabian desert","music":"oriental","truckEvolves":true},"bossRules":{"zones":{"red":"damage","yellow":"debuff","blueGlow":"weakPoint_x2","greenEdge":"safeGap"},"warnTimeSec":{"stage2":1.2,"stage10":0.7},"warnChannels":["color","sound","haptic"],"dustHides":"enemies_only","hpFormula":"expectedDPS * fightDuration * 0.55","hpSource":"DPS x uptime x fightSec (Claude/Gemini xlsx Dec 19)"},"bosses":[{"id":"swarm_king","stage":2,"duration":[25,35],"reward":150,"attacks":[{"id":"puff","tell":"back_swells_yellow","tellSec":1.2,"pattern":"3_swarms_3_lanes","counter":["lane_dodge","spikes"]},{"id":"dash","tell":"lean_back_1s_red_line","dashSec":1.0,"after":"confused_2s","weak":"confused"},{"id":"enrage_50","at":0.5,"pattern":"double_puff","speedUp":1.15}],"hp":345,"fightSec":25},{"id":"storm_king","stage":4,"duration":[35,45],"reward":250,"attacks":[{"id":"sandstorm","coverage":0.6,"sec":3,"tell":"bright_circle","tellSec":0.8,"counter":["stand_still","nitro"]},{"id":"sand_pillars","count":3,"tellSec":1.0,"type":"red_circles_sequence"},{"id":"dust_ghosts","type":"weak_adds"},{"id":"exhausted","after":"sandstorm","sec":2.5,"weak":"heart_blue_x2"},{"id":"enrage_40","at":0.4,"pattern":"half_screen_dust_always"}],"hp":945,"fightSec":35},{"id":"spider_mother","stage":5,"duration":[40,50],"reward":350,"attacks":[{"id":"web","tellSec":1.0,"debuff":"slow_3s"},{"id":"drop_spiders","tell":"growing_shadow","tellSec":0.9,"debuff":"3_stuck_slows","counter":["shake_drag","spikes","flame"]},{"id":"slam","tellSec":1.2,"after":"dizzy_2s","weak":"belly_blue"},{"id":"enrage_50","at":0.5,"pattern":"3_eggs_break_in_8s"}],"hp":1320,"fightSec":40},{"id":"lava_giant","stage":7,"duration":[45,55],"reward":500,"attacks":[{"id":"ground_smash","tell":"arm_raise","tellSec":1.1,"pattern":"red_wave_with_green_gap"},{"id":"fireballs","count":[3,5],"lingering":"fire_4s"},{"id":"lava_armor","sec":4,"dmgReduction":0.7,"counter":["rocket"]},{"id":"turn_back","after":"ground_smash","sec":3,"weak":"blue_cracks"},{"id":"enrage_35","at":0.35,"pattern":"double_smash_two_gaps"}],"hp":1355,"fightSec":45},{"id":"bone_dragon","stage":9,"duration":[60,70],"reward":650,"phases":3,"attacks":[{"id":"dive","tellSec":1.0,"after":"fall_3s","weak":"chest"},{"id":"bone_breath","tell":"mouth_charge","tellSec":1.3,"pattern":"moving_beam","counter":["move_opposite","nitro"]},{"id":"summon","count":6,"type":"skeletons"},{"id":"phase_50","at":0.5,"pattern":"wing_break_falls","add":"tail_sweep"},{"id":"phase_20","at":0.2,"pattern":"full_rage","speedUp":1.15}],"hp":3390,"fightSec":60},{"id":"queen","stage":10,"duration":[75,85],"reward":800,"phases":3,"attacks":[{"id":"phase1","pattern":"poison_pulse","add":"armored_spawn","nodes":3},{"id":"phase2","pattern":"descend_and_chase","dashSec":1.5,"lanes":2,"add":["acid_spit","web_breath_combo"]},{"id":"phase3","pattern":"3_attack_sequence","tellSec":0.7,"lanesPoison":true,"last10pct":"cinematic_slowmo"},{"id":"soft_enrage","at":150,"mult":1.5}],"hp":4240,"fightSec":75}]}</script><body>
 <div id="wrap">
   <canvas id="cv"></canvas>
   <div id="vignette"></div>
@@ -6373,6 +6373,7 @@ function updateCrowd(dt){
 }
 var crowdSquash=0,volleyT=0,EW=[],countDisp=0,slowmoT=0;
 var CONVOY=true,truckObj=null,truckHP=0,truckHP0=100,convoyDist=0,convoySpeed=9,convoyCoins=0,convoyT=0,CMONS=[],cfireT=0,cspawnT=0;
+var convoyBoss=null,bossSpawned=false,bossHp=0,bossHpMax=0,BOSS_AT=500;
 var loopPaused=false,ARENA=true,MONS=[],spawnT=0,fireT=0,stageT=0,stageLen=45,bossFight=false,bossHP=0,bossHP0=0,arenaBoss=null;
 
 /* ================= CONVOY MODE ================= */
@@ -6396,6 +6397,8 @@ function buildConvoy(){
   if(world.ground&&world.ground.material){ world.ground.material.color.setHex(0xd9b071); }
   if(world.road&&world.road.material){ world.road.material.map=roadTexture2(); world.road.material.needsUpdate=true; }
   truckHP0=100; truckHP=100; convoyDist=0; convoyT=0; cfireT=0; cspawnT=0.8;
+  if(convoyBoss){scene.remove(convoyBoss.obj);convoyBoss=null;} bossSpawned=false; bossHp=0; bossHpMax=0;
+  if(el.bossBar)el.bossBar.classList.remove('on');
   CMONS=[]; try{buildRocks();}catch(e){console.log('rocks',e&&e.message);} cdustT=0;
   if(el.progFill)el.progFill.style.width='0%';
 }
@@ -6442,7 +6445,85 @@ function spawnConvoyMonster(){
   scene.add(cl);
   CMONS.push({obj:cl,mixer:mx,hp:9+Math.floor(convoyDist/120),sp:2.6+Math.random()*1.4,side:side});
 }
+function bossData(){
+  try{var bs=(DATA.bosses||[]);if(!bs.length)return null;return bs[((G.L||1)-1)%bs.length]||bs[0];}catch(e){return null;}
+}
+function spawnConvoyBoss(){
+  var src=MODELS.boss?MODELS.boss.scene:(MODELS.alien?MODELS.alien.scene:(MODELS.enemy?MODELS.enemy.scene:null));
+  if(!src)return;
+  var cl=THREE.SkeletonUtils.clone(src);
+  var bb=new THREE.Box3().setFromObject(cl); var sz=new THREE.Vector3(); bb.getSize(sz);
+  var k=5.6/Math.max(0.001,sz.y);
+  cl.scale.setScalar(k);
+  bb.setFromObject(cl); bb.getSize(sz);
+  cl.position.set(0,-bb.min.y,27);
+  cl.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=false;o.frustumCulled=false;
+    if(o.material&&o.material.clone){ var mm=o.material.clone();
+      if(mm.color)mm.color.multiplyScalar(2.6);
+      if('emissive' in mm){mm.emissive=new THREE.Color(0x3a1030);mm.emissiveIntensity=0.85;}
+      if('roughness' in mm)mm.roughness=0.75;
+      o.material=mm; }
+  }});
+  var mx=new THREE.AnimationMixer(cl);
+  var anims=src.animations||[];
+  if(anims.length){var a=mx.clipAction(anims[0]);a.play();}
+  scene.add(cl);
+  var b=bossData();
+  bossHpMax=(b&&b.hp)?b.hp:345; bossHp=bossHpMax;
+  convoyBoss={obj:cl,mixer:mx,sp:1.55,t:0,dmgT:0};
+  if(el.bossBar)el.bossBar.classList.add('on');
+  if(el.bossNm)el.bossNm.textContent=((b&&(b.name||b.id))||'BOSS').toString().replace(/_/g,' ').toUpperCase();
+  if(el.bossFill)el.bossFill.style.width='100%';
+  shake=0.4; sfx('hit');
+}
+function killConvoyBoss(){
+  if(!convoyBoss)return;
+  var p=convoyBoss.obj.position;
+  for(var i=0;i<26;i++){
+    var mt=new THREE.SpriteMaterial({map:ptTexture(),color:(i%3?0xffd23a:0xff7a3a),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+    var sp=new THREE.Sprite(mt); sp.scale.setScalar(0.4+Math.random()*0.7);
+    sp.position.set(p.x+(Math.random()-0.5)*3,1+Math.random()*3,p.z+(Math.random()-0.5)*2);
+    scene.add(sp);
+    PT.push({o:sp,vx:(Math.random()-0.5)*5,vy:1.5+Math.random()*4,vz:(Math.random()-0.5)*4,l:0.9});
+  }
+  scene.remove(convoyBoss.obj); convoyBoss=null;
+  var b=bossData(); convoyCoins+=(b&&b.reward)?b.reward:150;
+  if(el.bossBar)el.bossBar.classList.remove('on');
+  shake=0.8;
+}
+function updateConvoyBoss(dt){
+  if(!convoyBoss)return;
+  var b=convoyBoss, o=b.obj; b.t+=dt;
+  var tx=(truckObj?truckObj.position.x:0);
+  o.position.x+=Math.sin(b.t*1.4)*0.9*dt*3;
+  o.position.x+=(tx-o.position.x)*Math.min(1,dt*0.55);
+  o.position.z-=b.sp*dt;
+  o.rotation.y=Math.atan2(tx-o.position.x,-o.position.z);
+  if(b.mixer)b.mixer.update(dt);
+  var hold=9.0;
+  if(o.position.z<hold){
+    o.position.z=hold;
+    b.dmgT-=dt;
+    if(b.dmgT<=0){ b.dmgT=1.5; truckHP=Math.max(0,truckHP-6); shake=0.7; sfx('hit');
+      if(truckHP<=0){ endLose(); return; } }
+  }
+}
 function convoyShoot(dt){
+  if(convoyBoss){
+    var bp=convoyBoss.obj.position;
+    for(var jb=0;jb<5;jb++){
+      var mb=new THREE.SpriteMaterial({map:ptTexture(),color:0xffd23a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+      var sb=new THREE.Sprite(mb); sb.scale.setScalar(0.24+Math.random()*0.08);
+      sb.position.set((Math.random()-0.5)*0.5,2.35,-0.4);
+      scene.add(sb);
+      PT.push({o:sb,vx:bp.x/0.24,vy:0,vz:bp.z/0.24,l:0.24});
+    }
+    var dmgB=1+(G.L-1)*0.5;
+    bossHp-=dmgB;
+    if(el.bossFill)el.bossFill.style.width=Math.max(0,bossHp/bossHpMax*100).toFixed(1)+'%';
+    if(bossHp<=0)killConvoyBoss();
+    return;
+  }
   if(!CMONS.length)return;
   var best=null,bd=1e9;
   for(var i=0;i<CMONS.length;i++){var m=CMONS[i];var d=m.obj.position.z;if(d>0.5&&d<bd){bd=d;best=m;}}
@@ -6455,7 +6536,7 @@ function convoyShoot(dt){
     scene.add(sp);
     PT.push({o:sp,vx:(p.x)/0.22,vy:0,vz:p.z/0.22,l:0.22});
   }
-  best.hp-=1;
+  best.hp-=2;
   if(best.hp<=0)killConvoyMonster(best,false);
 }
 function killConvoyMonster(m,byHit){
@@ -6487,8 +6568,10 @@ function updateConvoy(dt){
     ds.position.set((truckObj?truckObj.position.x:0)+(Math.random()-0.5)*1.6,0.25,-1.6);
     scene.add(ds); PT.push({o:ds,vx:(Math.random()-0.5)*0.6,vy:0.5,vz:-3.2,l:0.55});
   }
+  if(!bossSpawned && convoyDist>=BOSS_AT){ bossSpawned=true; spawnConvoyBoss(); }
+  if(convoyBoss){ updateConvoyBoss(dt); if(G.state!=='run')return; }
   cspawnT-=dt;
-  if(cspawnT<=0){ cspawnT=Math.max(0.35,1.15-convoyT*0.01); spawnConvoyMonster(); }
+  if(cspawnT<=0 && !convoyBoss){ cspawnT=Math.max(0.55,1.7-convoyT*0.012); spawnConvoyMonster(); }
   for(var i=CMONS.length-1;i>=0;i--){
     var m=CMONS[i],o=m.obj;
     var dx=(truckObj?truckObj.position.x:0)-o.position.x;
@@ -6499,7 +6582,7 @@ function updateConvoy(dt){
     o.rotation.y=Math.atan2(dx,dz);
     m.mixer.update(dt);
     if(len<2.1){
-      truckHP=Math.max(0,truckHP-6); shake=0.6; crowdSquash=1.0; sfx('hit');
+      truckHP=Math.max(0,truckHP-5); shake=0.6; crowdSquash=1.0; sfx('hit');
       scene.remove(o); CMONS.splice(i,1);
       if(truckHP<=0){ endLose(); return; }
     }
@@ -6994,8 +7077,13 @@ function endWin(){
 function endLose(){
   G.state='lose';
   el.loseTitle.textContent=t('lost');
-  el.loseTxt.textContent=t('lostTxt');
-  el.loseStats.textContent=t('level')+' '+G.L+'  ·  '+fmt(G.peak||G.count)+' '+t('units')+'  ·  '+fmt(S.coins)+' '+(S.lang==='ar'?'عملة':'coins');
+  el.loseTxt.textContent=CONVOY?(S.lang==='ar'?'العربية اتكسرت في الطريق':'Your convoy broke down'):t('lostTxt');
+  if(CONVOY){
+    el.loseStats.textContent=t('level')+' '+G.L+'  ·  '+Math.round(convoyDist)+' m  ·  '+fmt(convoyCoins)+' '+(S.lang==='ar'?'عملة':'coins');
+    for(var ci2=0;ci2<crowd.length;ci2++)crowd[ci2].obj.visible=false;
+  } else {
+    el.loseStats.textContent=t('level')+' '+G.L+'  ·  '+fmt(G.peak||G.count)+' '+t('units')+'  ·  '+fmt(S.coins)+' '+(S.lang==='ar'?'عملة':'coins');
+  }
   show('loseScreen');
   sfx('lose');
   el.bossBar.classList.remove('on');
@@ -7103,7 +7191,7 @@ function setPause(on){
 }
 
 function boot(){
-  ['hud','countNum','countLbl','coinTxt','lvlTxt','progFill','bossBar','bossFill','menuScreen','vsScreen',
+  ['hud','countNum','countLbl','coinTxt','lvlTxt','progFill','bossBar','bossFill','bossNm','menuScreen','vsScreen',
    'lootScreen','loseScreen','toast','playBtn','bestTxt','topLbl','pName','langBtn','muteBtn','lootBig',
    'lv1','lv2','lv3','lb1','lb2','lb3','lootIco1','lootIco2','lootIco3','lootX2','lootNext','lootShare',
    'loseTitle','loseTxt','loseStats','loseRetry','loseShare','vsYou','vsBoss','vsYouN','vsBossN','vsTagL',
