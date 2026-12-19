@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#2a7be4">
-<title>Count Masters 3D</title>
+<title>The Convoy — القافلة</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{height:100%;overflow:hidden;background:#0d1b33;font-family:"CairoGame",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -40,7 +40,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #bossBar .track{height:16px;border-radius:99px;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.3);overflow:hidden}
 #bossFill{height:100%;width:100%;background:linear-gradient(90deg,#ff8a5c,#e02b2b);transition:width .15s}
 .card{background:linear-gradient(180deg,rgba(20,40,74,.96),rgba(11,24,46,.98));border:2px solid rgba(120,190,255,.35);border-radius:26px;padding:26px 22px;width:min(90%,400px);box-shadow:0 22px 60px rgba(0,0,0,.6);text-align:center;color:#fff}
-#menuScreen .card{background:transparent;border:0;box-shadow:none;padding:7vh 0 9vh;width:min(94%,430px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#menuScreen .card{background:transparent;border:0;box-shadow:none;padding:6vh 0 5vh;width:min(94%,430px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
 #menuScreen{background:radial-gradient(120% 70% at 50% 42%,rgba(6,14,30,.55) 0%,rgba(6,14,30,.18) 45%,rgba(6,14,30,0) 70%)}
 #menuGlow{position:absolute;left:50%;top:38%;width:min(96%,470px);height:340px;transform:translate(-50%,-50%);pointer-events:none;
   background:radial-gradient(closest-side,rgba(120,190,255,.22),rgba(120,190,255,0) 70%);filter:blur(2px)}
@@ -117,6 +117,29 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
       <div id="menuArt"><img id="artP" alt=""><img id="artB" alt=""></div>
       <button class="btn" id="playBtn">PLAY</button>
       <div style="margin-top:12px;font-size:12px;color:#8fb2e0;font-weight:700" id="bestTxt">Level 1</div>
+      <button class="btn" id="aboutBtn" onclick="document.getElementById('aboutScreen').classList.add('on')" style="margin-top:10px;margin-bottom:6px;font-size:13px;letter-spacing:2px;padding:9px 22px;background:rgba(20,40,74,.85);box-shadow:0 3px 0 rgba(6,14,30,.9),inset 0 2px 0 rgba(255,255,255,.25)">ABOUT / عن اللعبة</button>
+    </div>
+  </div>
+  <div class="screen" id="aboutScreen" style="background:rgba(4,9,20,.96)">
+    <div class="card" id="aboutCard" style="max-width:min(92%,430px);max-height:86vh;overflow-y:auto;text-align:left;padding:20px 18px">
+      <div style="font-size:22px;font-weight:900;letter-spacing:1px;text-align:center;margin-bottom:4px">THE CONVOY</div>
+      <div style="font-size:12px;letter-spacing:2px;color:#7fb6ff;font-weight:800;text-align:center;margin-bottom:16px">عن اللعبة · ABOUT</div>
+      <div style="font-size:12.5px;line-height:1.75;color:#dbe9ff">
+        <p style="margin:0 0 12px">لعبة قيادة عربية مصفّحة في صحراء، تدافع عن القافلة وتنجو لأطول مسافة. صُنعت بـ three.js في صفحة واحدة.</p>
+        <p style="margin:0 0 6px;font-weight:900;color:#fff">الأصول والتراخيص · Credits</p>
+        <p style="margin:0 0 8px">• موديلات ثلاثية الأبعاد مولّدة بـ <b>Meshy AI</b> — رخصة CC BY 4.0 (<a href="https://www.meshy.ai/legal/terms" style="color:#7fc8ff">meshy.ai/legal/terms</a>).</p>
+        <p style="margin:0 0 8px">• موديلات Kenney (Kenney.nl) — CC0.</p>
+        <p style="margin:0 0 8px">• موديلات Quaternius — CC0.</p>
+        <p style="margin:0 0 8px">• صور مفهومية من <b>Leonardo AI</b> — مرجع بصري فقط، غير منشورة داخل اللعبة.</p>
+        <p style="margin:0 0 8px">• HDRI من <b>Poly Haven</b> — CC0.</p>
+        <p style="margin:0 0 8px">• أيقونات <b>game-icons.net</b> — CC BY 3.0 (<a href="https://game-icons.net/about.html#license" style="color:#7fc8ff">game-icons.net</a>).</p>
+        <p style="margin:0 0 8px">• خطوط <b>Google Fonts</b> (Cairo, Lalezar, Changa) — SIL Open Font License 1.1.</p>
+        <p style="margin:0 0 8px">• المحرك: <b>three.js</b> — MIT.</p>
+        <p style="margin:0;color:#9fbde0;font-size:11.5px">النسخة الحالية تستخدم موديلات Kenney/Quaternius وأصولاً مفتوحة؛ موديلات Meshy المخصّصة لم تُضمَّن بعد.</p>
+      </div>
+      <div style="text-align:center;margin-top:18px">
+        <button class="btn" onclick="document.getElementById('aboutScreen').classList.remove('on')" style="font-size:15px;letter-spacing:2px;padding:11px 34px">BACK</button>
+      </div>
     </div>
   </div>
   <div class="screen" id="pauseScreen">
@@ -7270,8 +7293,8 @@ function endLose(){
   el.bossBar.classList.remove('on');
 }
 function shareResult(){
-  var txt='I reached '+fmt(G.peak||G.count)+' units on Count Masters 3D, level '+G.L+'!';
-  if(navigator.share){navigator.share({title:'Count Masters 3D',text:txt}).catch(function(){});}
+  var txt='I reached '+fmt(G.peak||G.count)+' meters in The Convoy, level '+G.L+'!';
+  if(navigator.share){navigator.share({title:'The Convoy',text:txt}).catch(function(){});}
   else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast(t('copied'));}).catch(function(){});}
   else toast(t('copied'));
 }
