@@ -6510,6 +6510,7 @@ function buildConvoy(){
     wrap.position.set(0,0,0);
     scene.add(wrap); truckObj=wrap;
     addOutline(wrap,1.055,0x141019);
+    try{buildArmour();}catch(e){console.log('armour',e&&e.message);}
   }
   if(world.scenery)for(var si=0;si<world.scenery.length;si++)world.scenery[si].visible=false;
   if(world.ground&&world.ground.material){ world.ground.material.color.setHex(0xd9b071); }
@@ -6687,6 +6688,72 @@ function updateConvoyBoss(dt){
       if(truckHP<=0){ endLose(); return; } }
   }
 }
+
+var armourGrp=null,turretPivot=null,truckDim={w:2.2,h:1.6,l:4.6};
+function buildArmour(){
+  if(!truckObj)return;
+  if(armourGrp){scene.remove(armourGrp);armourGrp=null;turretPivot=null;}
+  var bb=new THREE.Box3().setFromObject(truckObj);
+  var w=Math.max(0.4,bb.max.x-bb.min.x), h=Math.max(0.4,bb.max.y-bb.min.y), l=Math.max(0.4,bb.max.z-bb.min.z);
+  truckDim={w:w,h:h,l:l};
+  var metal=new THREE.MeshStandardMaterial({color:0x6d5f45,metalness:0.75,roughness:0.42,envMapIntensity:0.45});
+  var edge=new THREE.MeshStandardMaterial({color:0xc9c2ad,metalness:0.85,roughness:0.30,envMapIntensity:0.55});
+  var glass=new THREE.MeshStandardMaterial({color:0x16334a,metalness:0.6,roughness:0.12,transparent:true,opacity:0.72,envMapIntensity:0.9});
+  var grp=new THREE.Group();
+  function box(wx,hy,dz,px,py,pz,mat){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(wx,hy,dz),mat||metal);
+    m.position.set(px,py,pz); m.castShadow=true; m.receiveShadow=true; grp.add(m); return m;
+  }
+  function cyl(r,len,px,py,pz,rotZ,mat){
+    var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,10),mat||edge);
+    m.position.set(px,py,pz); if(rotZ)m.rotation.z=Math.PI/2; m.castShadow=true; grp.add(m); return m;
+  }
+  var fz=l*0.5, hw=w*0.5;
+  // bull bar: 3 horizontal bars + 2 uprights on the front
+  for(var i=0;i<3;i++) cyl(0.075,w*0.92, 0, h*(0.26+i*0.13), fz+0.10, true, edge);
+  cyl(0.09,h*0.46, -hw*0.42, h*0.34, fz+0.10, false, metal);
+  cyl(0.09,h*0.46,  hw*0.42, h*0.34, fz+0.10, false, metal);
+  // front skid plate
+  box(w*0.78,h*0.16,0.12, 0, h*0.16, fz+0.06, metal);
+  // side armour plates
+  box(0.10,h*0.34,l*0.52, -hw-0.02, h*0.44, 0, metal);
+  box(0.10,h*0.34,l*0.52,  hw+0.02, h*0.44, 0, metal);
+  // window grille
+  for(var g=0;g<5;g++) box(0.05,h*0.30,0.05, -hw*0.6+g*hw*0.3, h*0.72, fz*0.42, edge);
+  box(w*0.62,0.06,0.06, 0, h*0.86, fz*0.42, edge);
+  // dark glass strip over the cab front
+  box(w*0.60,h*0.26,0.05, 0, h*0.70, fz*0.40, glass);
+  // roof cargo box
+  box(w*0.50,0.28,l*0.26, 0, h+0.15, -l*0.24, metal);
+  box(w*0.54,0.05,l*0.30, 0, h+0.30, -l*0.24, edge);
+  // turret: base ring + housing + barrel
+  var tb=new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.54,0.18,14),edge);
+  tb.position.set(0,h+0.09,l*0.26); tb.castShadow=true; grp.add(tb);
+  var pivot=new THREE.Group(); pivot.position.set(0,h+0.30,l*0.26); grp.add(pivot);
+  var housing=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.44,0.62),metal); housing.castShadow=true; pivot.add(housing);
+  var barrel=new THREE.Mesh(new THREE.CylinderGeometry(0.095,0.105,1.45,10),edge);
+  barrel.rotation.x=Math.PI/2; barrel.position.set(0,0.05,0.86); barrel.castShadow=true; pivot.add(barrel);
+  var muzzle=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,0.20,10),metal);
+  muzzle.rotation.x=Math.PI/2; muzzle.position.set(0,0.05,1.58); pivot.add(muzzle);
+  turretPivot=pivot;
+  armourGrp=grp;
+  scene.add(grp);
+}
+function syncArmour(){
+  if(!armourGrp||!truckObj)return;
+  armourGrp.position.set(truckObj.position.x,truckObj.position.y,truckObj.position.z);
+  armourGrp.rotation.z=truckObj.rotation.z;
+}
+function aimTurret(){
+  if(!turretPivot)return;
+  var tx=null,tz=null;
+  if(convoyBoss){tx=convoyBoss.obj.position.x;tz=convoyBoss.obj.position.z;}
+  else{var bd=1e9;for(var i=0;i<CMONS.length;i++){var m=CMONS[i];var d=m.obj.position.z;if(d>0.5&&d<bd){bd=d;tx=m.obj.position.x;tz=m.obj.position.z;}}}
+  if(tx===null){turretPivot.rotation.y*=0.92;return;}
+  var dx=tx-(truckObj?truckObj.position.x:0), dz=tz;
+  var want=Math.atan2(dx,dz);
+  turretPivot.rotation.y+=(want-turretPivot.rotation.y)*0.25;
+}
 function convoyShoot(dt){
   if(convoyBoss){
     var bp=convoyBoss.obj.position;
@@ -6711,7 +6778,8 @@ function convoyShoot(dt){
   for(var j=0;j<5;j++){
     var mat=new THREE.SpriteMaterial({map:ptTexture(),color:0xffd23a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
     var sp=new THREE.Sprite(mat); sp.scale.setScalar(0.22+Math.random()*0.08);
-    sp.position.set((Math.random()-0.5)*0.5,2.35,-0.4);
+    var _mp=turretPivot?turretPivot.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(0,2.35,0);
+    sp.position.set(_mp.x+(Math.random()-0.5)*0.16,_mp.y+0.05,-0.4);
     scene.add(sp);
     PT.push({o:sp,vx:(p.x)/0.22,vy:0,vz:p.z/0.22,l:0.22});
   }
@@ -6744,9 +6812,10 @@ function updateConvoy(dt){
     var rk=CROCKS[ri]; rk.position.z-=convoySpeed*dt;
     if(rk.position.z<-8){ rk.position.z+=148; rk.position.x=(Math.random()<0.5?-1:1)*(6.5+Math.random()*9); }
   }
+  syncArmour(); aimTurret();
   cdustT-=dt;
-  if(cdustT<=0){ cdustT=0.09;
-    var dm=new THREE.SpriteMaterial({map:ptTexture(),color:0xd9b071,transparent:true,opacity:0.55,depthWrite:false});
+  if(cdustT<=0){ cdustT=0.055;
+    var dm=new THREE.SpriteMaterial({map:ptTexture(),color:0xd9b071,transparent:true,opacity:0.62,depthWrite:false});
     var ds=new THREE.Sprite(dm); ds.scale.setScalar(0.7+Math.random()*0.5);
     ds.position.set((truckObj?truckObj.position.x:0)+(Math.random()-0.5)*1.6,0.25,-1.6);
     scene.add(ds); PT.push({o:ds,vx:(Math.random()-0.5)*0.6,vy:0.5,vz:-3.2,l:0.55});
@@ -7114,6 +7183,7 @@ function menuConvoy(dt){
     truckObj.rotation.z=-Math.cos(menuCvT*0.55)*0.05;
     truckObj.position.z=0;
   }
+  syncArmour();
   var ang=menuCvT*0.22;
   var cx=(truckObj?truckObj.position.x:0)+Math.sin(ang)*4.2;
   var cz=-9.7+Math.cos(ang)*1.4;
